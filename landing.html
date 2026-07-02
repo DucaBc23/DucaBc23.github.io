@@ -13,6 +13,40 @@
     <link rel="stylesheet" crossorigin href="/assets/landing-sjLpBaj5.css">
     <style>
       body { padding-top: 0; }
+
+      /* Botão de login fixo no canto superior direito */
+      .clarity-login-btn {
+        position: fixed;
+        top: 16px;
+        right: 22px;
+        z-index: 10000;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1.5px solid rgba(37,99,235,0.30);
+        border-radius: 999px;
+        padding: 10px 20px;
+        background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: #1e40af;
+        font: 700 14px/1 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+        text-decoration: none;
+        box-shadow: 0 4px 20px rgba(37,99,235,0.12);
+        transition: all 0.2s ease;
+      }
+      .clarity-login-btn:hover {
+        background: #2563eb;
+        color: #fff;
+        border-color: #2563eb;
+        box-shadow: 0 8px 28px rgba(37,99,235,0.28);
+        transform: translateY(-1px);
+      }
+      @media (max-width: 640px) {
+        .clarity-login-btn { top: 12px; right: 12px; padding: 9px 15px; font-size: 13px; }
+      }
+
+      /* Botão flutuante de contabilidades */
       .accounting-partner-link {
         position: fixed;
         right: 22px;
@@ -46,15 +80,18 @@
         0%, 100% { transform: translateY(0) scale(1); }
         50% { transform: translateY(-2px) scale(1.025); }
       }
-      @media (max-width: 860px) {
-        body { padding-top: 0; }
-      }
       @media (max-width: 640px) {
         .accounting-partner-link { left: 14px; right: 14px; bottom: 14px; padding: 15px 16px; font-size: 14px; }
       }
     </style>
   </head>
   <body>
+    <!-- Botão de login fixo no topo direito -->
+    <a class="clarity-login-btn" href="https://claritybr.com.br/login" aria-label="Entrar no Clarity">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Entrar
+    </a>
+    <!-- Botão flutuante de contabilidades -->
     <a class="accounting-partner-link" href="/contadores.html" aria-label="Conheça o Clarity para contabilidades">Conheça o Clarity para contabilidades →</a>
     <div id="root"></div>
   </body>
